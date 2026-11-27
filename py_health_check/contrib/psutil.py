@@ -6,8 +6,8 @@ import socket
 
 import psutil
 
-from health_check import HealthCheck
-from health_check.exceptions import (
+from py_health_check import HealthCheck
+from py_health_check.exceptions import (
     ServiceReturnedUnexpectedResult,
     ServiceUnavailable,
     ServiceWarning,

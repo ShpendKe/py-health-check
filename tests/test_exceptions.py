@@ -1,12 +1,11 @@
-"""Unit tests for health_check.exceptions module."""
+"""Unit tests for py_health_check.exceptions module."""
 
 import datetime
 
 import httpx
 import pytest
-from django.utils import timezone
 
-from health_check.exceptions import (
+from py_health_check.exceptions import (
     HealthCheckError,
     RemoteServiceReturnedUnexpectedResultError,
     RemoteServiceUnavailableError,
@@ -25,9 +24,9 @@ class TestHealthCheckError:
 
     def test_init__timestamp_defaults_to_now(self):
         """Default timestamp to current time when not provided."""
-        before = timezone.now()
+        before = datetime.datetime.now(tz=datetime.UTC)
         exc = HealthCheckError("test message")
-        after = timezone.now()
+        after = datetime.datetime.now(tz=datetime.UTC)
         assert before <= exc.timestamp <= after
 
     def test_init__store_timestamp(self):
@@ -212,9 +211,9 @@ class TestStatusPageWarning:
 
     def test_init__timestamp_defaults_to_now(self):
         """Default timestamp to current time when not provided."""
-        before = timezone.now()
+        before = datetime.datetime.now(tz=datetime.UTC)
         exc = StatusPageWarning("incident detected")
-        after = timezone.now()
+        after = datetime.datetime.now(tz=datetime.UTC)
         assert before <= exc.timestamp <= after
 
     def test_init__store_timestamp(self):

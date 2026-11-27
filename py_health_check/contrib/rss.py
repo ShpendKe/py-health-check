@@ -7,8 +7,8 @@ import logging
 import feedparser
 import httpx
 
-from health_check import HealthCheck, __version__
-from health_check.exceptions import ServiceUnavailable, StatusPageWarning
+from py_health_check import HealthCheck, __version__
+from py_health_check.exceptions import ServiceUnavailable, StatusPageWarning
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +34,7 @@ class Feed(HealthCheck):
         >>> import dataclasses
         >>> import datetime
         >>> import typing
-        >>> from health_check.contrib.rss import Feed
+        >>> from py_health_check.contrib.rss import Feed
         >>> @dataclasses.dataclass
         ... class MyProviderStatus(Feed):
         ...     \"\"\"Check MyProvider status via its public RSS feed.\"\"\"
@@ -61,7 +61,7 @@ class Feed(HealthCheck):
             try:
                 response = await client.get(
                     self.feed_url,
-                    headers={"User-Agent": f"django-health-check@{__version__}"},
+                    headers={"User-Agent": f"py-health-check@{__version__}"},
                     timeout=self.timeout.total_seconds(),
                     follow_redirects=True,
                 )

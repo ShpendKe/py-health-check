@@ -1,1 +1,1 @@
-"""Tests for health_check contrib modules."""
+"""Tests for py_health_check contrib modules."""

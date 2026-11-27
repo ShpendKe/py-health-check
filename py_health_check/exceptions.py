@@ -1,5 +1,8 @@
+"""Exceptions that health checks raise to report their state."""
+
+import datetime
+
 import httpx
-from django.utils import timezone
 
 
 class HealthCheckError(Exception):
@@ -9,7 +12,9 @@ class HealthCheckError(Exception):
 
     def __init__(self, message, *, timestamp=None):
         self.message = message
-        self.timestamp = timezone.now() if timestamp is None else timestamp
+        self.timestamp = (
+            datetime.datetime.now(tz=datetime.UTC) if timestamp is None else timestamp
+        )
 
     def __str__(self):
         return f"{self.message_type}: {self.message}"

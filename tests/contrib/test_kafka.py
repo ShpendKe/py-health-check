@@ -9,8 +9,8 @@ pytest.importorskip("confluent_kafka")
 
 from confluent_kafka.error import KafkaError, KafkaException
 
-from health_check.contrib.kafka import Kafka as KafkaHealthCheck
-from health_check.exceptions import ServiceUnavailable
+from py_health_check.contrib.kafka import Kafka as KafkaHealthCheck
+from py_health_check.exceptions import ServiceUnavailable
 
 
 class TestKafka:
@@ -19,7 +19,9 @@ class TestKafka:
     @pytest.mark.asyncio
     async def test_check_status__success(self):
         """Connect to Kafka successfully when topics are retrieved."""
-        with mock.patch("health_check.contrib.kafka.AIOConsumer") as mock_consumer_cls:
+        with mock.patch(
+            "py_health_check.contrib.kafka.AIOConsumer"
+        ) as mock_consumer_cls:
             mock_consumer = mock.AsyncMock()
             mock_consumer_cls.return_value = mock_consumer
 
@@ -38,7 +40,9 @@ class TestKafka:
     @pytest.mark.asyncio
     async def test_check_status__kafka_exception(self):
         """Raise ServiceUnavailable when KafkaException is raised."""
-        with mock.patch("health_check.contrib.kafka.AIOConsumer") as mock_consumer_cls:
+        with mock.patch(
+            "py_health_check.contrib.kafka.AIOConsumer"
+        ) as mock_consumer_cls:
             mock_consumer = mock.AsyncMock()
             mock_consumer_cls.return_value = mock_consumer
 
@@ -57,7 +61,9 @@ class TestKafka:
     @pytest.mark.asyncio
     async def test_check_status__topics_is_none(self):
         """Raise ServiceUnavailable when metadata is None."""
-        with mock.patch("health_check.contrib.kafka.AIOConsumer") as mock_consumer_cls:
+        with mock.patch(
+            "py_health_check.contrib.kafka.AIOConsumer"
+        ) as mock_consumer_cls:
             mock_consumer = mock.AsyncMock()
             mock_consumer_cls.return_value = mock_consumer
             mock_consumer.list_topics.return_value = None
@@ -74,7 +80,9 @@ class TestKafka:
     @pytest.mark.asyncio
     async def test_check_status__custom_timeout(self):
         """Use custom timeout when provided."""
-        with mock.patch("health_check.contrib.kafka.AIOConsumer") as mock_consumer_cls:
+        with mock.patch(
+            "py_health_check.contrib.kafka.AIOConsumer"
+        ) as mock_consumer_cls:
             mock_consumer = mock.AsyncMock()
             mock_consumer_cls.return_value = mock_consumer
 

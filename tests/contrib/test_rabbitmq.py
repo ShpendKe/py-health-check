@@ -9,8 +9,8 @@ pytest.importorskip("aio_pika")
 
 import aio_pika
 
-from health_check.contrib.rabbitmq import RabbitMQ as RabbitMQHealthCheck
-from health_check.exceptions import ServiceUnavailable
+from py_health_check.contrib.rabbitmq import RabbitMQ as RabbitMQHealthCheck
+from py_health_check.exceptions import ServiceUnavailable
 
 
 class TestRabbitMQ:
@@ -20,7 +20,7 @@ class TestRabbitMQ:
     async def test_check_status__success(self):
         """Connect to RabbitMQ successfully."""
         with mock.patch(
-            "health_check.contrib.rabbitmq.aio_pika.connect_robust"
+            "py_health_check.contrib.rabbitmq.aio_pika.connect_robust"
         ) as mock_connect:
             mock_conn = mock.AsyncMock()
             mock_connect.return_value = mock_conn
@@ -37,7 +37,7 @@ class TestRabbitMQ:
     async def test_check_status__connection_refused(self):
         """Raise ServiceUnavailable when connection is refused."""
         with mock.patch(
-            "health_check.contrib.rabbitmq.aio_pika.connect_robust"
+            "py_health_check.contrib.rabbitmq.aio_pika.connect_robust"
         ) as mock_connect:
             mock_connect.side_effect = ConnectionRefusedError("refused")
 
@@ -50,7 +50,7 @@ class TestRabbitMQ:
     async def test_check_status__authentication_error(self):
         """Raise ServiceUnavailable on authentication failure."""
         with mock.patch(
-            "health_check.contrib.rabbitmq.aio_pika.connect_robust"
+            "py_health_check.contrib.rabbitmq.aio_pika.connect_robust"
         ) as mock_connect:
             mock_connect.side_effect = aio_pika.exceptions.ProbableAuthenticationError(
                 "auth failed"
@@ -65,7 +65,7 @@ class TestRabbitMQ:
     async def test_check_status__os_error(self):
         """Raise ServiceUnavailable on OS error."""
         with mock.patch(
-            "health_check.contrib.rabbitmq.aio_pika.connect_robust"
+            "py_health_check.contrib.rabbitmq.aio_pika.connect_robust"
         ) as mock_connect:
             mock_connect.side_effect = OSError("os error")
 
@@ -78,7 +78,7 @@ class TestRabbitMQ:
     async def test_check_status__unknown_error(self):
         """Unexpected exceptions are caught by base class and logged."""
         with mock.patch(
-            "health_check.contrib.rabbitmq.aio_pika.connect_robust"
+            "py_health_check.contrib.rabbitmq.aio_pika.connect_robust"
         ) as mock_connect:
             mock_connect.side_effect = RuntimeError("unexpected")
 
@@ -93,9 +93,9 @@ class TestRabbitMQ:
         """Debug logs never contain the broker credentials."""
         with (
             mock.patch(
-                "health_check.contrib.rabbitmq.aio_pika.connect_robust"
+                "py_health_check.contrib.rabbitmq.aio_pika.connect_robust"
             ) as mock_connect,
-            caplog.at_level(logging.DEBUG, logger="health_check.contrib.rabbitmq"),
+            caplog.at_level(logging.DEBUG, logger="py_health_check.contrib.rabbitmq"),
         ):
             mock_connect.return_value = mock.AsyncMock()
             check = RabbitMQHealthCheck(

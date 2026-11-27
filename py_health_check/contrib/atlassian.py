@@ -7,8 +7,8 @@ import logging
 
 import httpx
 
-from health_check import HealthCheck, __version__
-from health_check.exceptions import (
+from py_health_check import HealthCheck, __version__
+from py_health_check.exceptions import (
     ServiceReturnedUnexpectedResult,
     ServiceUnavailable,
     StatusPageWarning,
@@ -33,7 +33,7 @@ class AtlassianStatusPage(HealthCheck):
     Examples:
         >>> import dataclasses
         >>> import datetime
-        >>> from health_check.contrib.atlassian import AtlassianStatusPage
+        >>> from py_health_check.contrib.atlassian import AtlassianStatusPage
         >>> @dataclasses.dataclass
         ... class FlyIo(AtlassianStatusPage):
         ...     timeout: datetime.timedelta = datetime.timedelta(seconds=10)
@@ -77,7 +77,7 @@ class AtlassianStatusPage(HealthCheck):
             try:
                 response = await client.get(
                     api_url,
-                    headers={"User-Agent": f"django-health-check@{__version__}"},
+                    headers={"User-Agent": f"py-health-check@{__version__}"},
                     timeout=self.timeout.total_seconds(),
                     follow_redirects=True,
                 )

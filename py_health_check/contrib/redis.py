@@ -9,8 +9,8 @@ from redis import exceptions
 from redis.asyncio import Redis as RedisClient
 from redis.asyncio import RedisCluster
 
-from health_check.base import HealthCheck
-from health_check.exceptions import ServiceUnavailable
+from py_health_check.base import HealthCheck
+from py_health_check.exceptions import ServiceUnavailable
 
 logger = logging.getLogger(__name__)
 

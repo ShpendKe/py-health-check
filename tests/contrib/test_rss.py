@@ -9,13 +9,13 @@ import pytest
 
 pytest.importorskip("feedparser")
 
-from health_check.contrib.rss import (
+from py_health_check.contrib.rss import (
     AWS,
     Azure,
     GoogleCloud,
     Heroku,
 )
-from health_check.exceptions import (
+from py_health_check.exceptions import (
     ServiceUnavailable,
     ServiceWarning,
     StatusPageWarning,
@@ -38,7 +38,7 @@ class TestAWS:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -51,7 +51,7 @@ class TestAWS:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -80,7 +80,7 @@ class TestAWS:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -93,7 +93,7 @@ class TestAWS:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -122,7 +122,7 @@ class TestAWS:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -135,7 +135,7 @@ class TestAWS:
 
             mock_now = datetime.datetime(2024, 1, 1, 8, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -165,7 +165,7 @@ class TestAWS:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -183,7 +183,7 @@ class TestAWS:
     @pytest.mark.asyncio
     async def test_check_status__http_error(self):
         """Raise ServiceUnavailable on HTTP error."""
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.status_code = 404
             mock_response.raise_for_status.side_effect = httpx.HTTPStatusError(
@@ -205,7 +205,7 @@ class TestAWS:
     @pytest.mark.asyncio
     async def test_check_status__url_error(self):
         """Raise ServiceUnavailable on request error."""
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_context = mock.AsyncMock()
             mock_context.__aenter__.return_value.get = mock.AsyncMock(
                 side_effect=httpx.RequestError("Connection refused")
@@ -221,7 +221,7 @@ class TestAWS:
     @pytest.mark.asyncio
     async def test_check_status__timeout_error(self):
         """Raise ServiceUnavailable on timeout."""
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_context = mock.AsyncMock()
             mock_context.__aenter__.return_value.get = mock.AsyncMock(
                 side_effect=httpx.TimeoutException("Timed out")
@@ -239,7 +239,7 @@ class TestAWS:
         """Feedparser handles malformed feeds gracefully with bozo flag."""
         invalid_xml = b"not valid xml"
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = invalid_xml.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -268,7 +268,7 @@ class TestAWS:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -298,7 +298,7 @@ class TestAWS:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -343,7 +343,7 @@ class TestAWS:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -356,7 +356,7 @@ class TestAWS:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -416,7 +416,7 @@ class TestHeroku:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -444,7 +444,7 @@ class TestHeroku:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -457,7 +457,7 @@ class TestHeroku:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -481,12 +481,12 @@ class TestHetzner:
     @pytest.mark.asyncio
     async def test_feed_url(self):
         """Verify correct feed URL for Hetzner."""
-        from health_check.contrib.rss import Hetzner
+        from py_health_check.contrib.rss import Hetzner
 
         check = Hetzner()
         async with httpx.AsyncClient() as client:
             response = await client.get(
-                check.feed_url, headers={"User-Agent": "django-health-check"}
+                check.feed_url, headers={"User-Agent": "py-health-check"}
             )
         assert response.status_code != 404, "Hetzner feed URL is not valid"
 
@@ -507,7 +507,7 @@ class TestAzure:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -535,7 +535,7 @@ class TestAzure:
   </channel>
 </rss>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = rss_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -548,7 +548,7 @@ class TestAzure:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -575,7 +575,7 @@ class TestGoogleCloud:
   </entry>
 </feed>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = atom_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -601,7 +601,7 @@ class TestGoogleCloud:
   </entry>
 </feed>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = atom_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -614,7 +614,7 @@ class TestGoogleCloud:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -637,7 +637,7 @@ class TestGoogleCloud:
   </entry>
 </feed>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = atom_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -650,7 +650,7 @@ class TestGoogleCloud:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -673,7 +673,7 @@ class TestGoogleCloud:
   </entry>
 </feed>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = atom_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -686,7 +686,7 @@ class TestGoogleCloud:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -713,7 +713,7 @@ class TestGoogleCloud:
   </entry>
 </feed>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = atom_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -726,7 +726,7 @@ class TestGoogleCloud:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -748,7 +748,7 @@ class TestGoogleCloud:
   </entry>
 </feed>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = atom_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -776,7 +776,7 @@ class TestGoogleCloud:
   </entry>
 </feed>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = atom_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -789,7 +789,7 @@ class TestGoogleCloud:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -812,7 +812,7 @@ class TestGoogleCloud:
   </entry>
 </feed>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = atom_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -825,7 +825,7 @@ class TestGoogleCloud:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)
@@ -847,7 +847,7 @@ class TestGoogleCloud:
   </entry>
 </feed>"""
 
-        with mock.patch("health_check.contrib.rss.httpx.AsyncClient") as mock_client:
+        with mock.patch("py_health_check.contrib.rss.httpx.AsyncClient") as mock_client:
             mock_response = mock.MagicMock()
             mock_response.text = atom_content.decode("utf-8")
             mock_response.raise_for_status = mock.MagicMock()
@@ -860,7 +860,7 @@ class TestGoogleCloud:
 
             mock_now = datetime.datetime(2024, 1, 1, 1, 0, 0, tzinfo=datetime.UTC)
             with mock.patch(
-                "health_check.contrib.rss.datetime", wraps=datetime
+                "py_health_check.contrib.rss.datetime", wraps=datetime
             ) as mock_datetime:
                 mock_datetime.datetime = mock.Mock(wraps=datetime.datetime)
                 mock_datetime.datetime.now = mock.Mock(return_value=mock_now)

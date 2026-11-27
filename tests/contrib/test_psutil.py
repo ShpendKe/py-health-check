@@ -13,7 +13,7 @@ pytest.importorskip("psutil")
 # This private import is intentional to monitor breaking changes in future psutil updates.
 from psutil._ntuples import sbattery, sdiskusage, shwtemp, svmem
 
-from health_check.contrib.psutil import (
+from py_health_check.contrib.psutil import (
     CPU,
     Battery,
     Disk,
@@ -21,7 +21,7 @@ from health_check.contrib.psutil import (
     Temperature,
     _CGroup,
 )
-from health_check.exceptions import (
+from py_health_check.exceptions import (
     ServiceReturnedUnexpectedResult,
     ServiceUnavailable,
     ServiceWarning,
@@ -129,7 +129,7 @@ class TestMemory:
     def no_cgroup(self, monkeypatch, tmp_path_factory):
         """Force host memory for tests that do not use a control group."""
         monkeypatch.setattr(
-            "health_check.contrib.psutil._CGroup",
+            "py_health_check.contrib.psutil._CGroup",
             functools.partial(_CGroup, root=tmp_path_factory.mktemp("cgroup")),
         )
 
@@ -141,7 +141,7 @@ class TestMemory:
         proc_self_cgroup = tmp_path / "proc-self-cgroup"
         proc_self_cgroup.write_text("0::/\n")
         monkeypatch.setattr(
-            "health_check.contrib.psutil._CGroup",
+            "py_health_check.contrib.psutil._CGroup",
             functools.partial(_CGroup, root=root, proc_self_cgroup=proc_self_cgroup),
         )
         return root
@@ -536,7 +536,9 @@ class TestTemperature:
         sensor = shwtemp(label="Core 0", current=45.0, high=80.0, critical=90.0)
         temperatures = {"coretemp": [sensor]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="coretemp")
             result = await check.get_result()
             assert result.error is None
@@ -547,7 +549,9 @@ class TestTemperature:
         sensor = shwtemp(label="Core 0", current=85.0, high=90.0, critical=95.0)
         temperatures = {"coretemp": [sensor]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="coretemp", max_temperature_celsius=80.0)
             result = await check.get_result()
             assert result.error is not None
@@ -561,7 +565,9 @@ class TestTemperature:
         sensor = shwtemp(label="Core 0", current=85.0, high=80.0, critical=90.0)
         temperatures = {"coretemp": [sensor]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="coretemp")
             result = await check.get_result()
             assert result.error is not None
@@ -575,7 +581,9 @@ class TestTemperature:
         sensor2 = shwtemp(label="GPU", current=95.0, high=90.0, critical=100.0)
         temperatures = {"coretemp": [sensor1], "gpu": [sensor2]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device=None, max_temperature_celsius=90.0)
             result = await check.get_result()
             assert result.error is not None
@@ -589,7 +597,9 @@ class TestTemperature:
         sensor2 = shwtemp(label="Core 0", current=45.0, high=80.0, critical=90.0)
         temperatures = {"asus": [sensor1], "coretemp": [sensor2]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device=None)
             result = await check.get_result()
             assert result.error is None
@@ -600,7 +610,9 @@ class TestTemperature:
         sensor = shwtemp(label="Core 0", current=95.0, high=80.0, critical=90.0)
         temperatures = {"coretemp": [sensor]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="coretemp", max_temperature_celsius=None)
             result = await check.get_result()
             assert result.error is None
@@ -611,7 +623,9 @@ class TestTemperature:
         sensor = shwtemp(label="Core 0", current=25.0, high=80.0, critical=90.0)
         temperatures = {"coretemp": [sensor]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="coretemp", max_temperature_celsius=0.0)
             result = await check.get_result()
             assert isinstance(result.error, ServiceWarning)
@@ -623,7 +637,9 @@ class TestTemperature:
         sensor = shwtemp(label="Core 0", current=50.0, high=80.0, critical=90.0)
         temperatures = {"coretemp": [sensor]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="coretemp", max_temperature_celsius=95.0)
             result = await check.get_result()
             assert isinstance(result.error, ServiceWarning)
@@ -637,7 +653,9 @@ class TestTemperature:
         sensor = shwtemp(label="Core 0", current=50.0, high=80.0, critical=None)
         temperatures = {"coretemp": [sensor]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="coretemp", max_temperature_celsius=95.0)
             result = await check.get_result()
             assert result.error is None
@@ -650,7 +668,9 @@ class TestTemperature:
         sensor = shwtemp(label="", current=95.0, high=None, critical=None)
         temperatures = {"asus": [sensor]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="asus", max_temperature_celsius=90.0)
             result = await check.get_result()
             assert isinstance(result.error, ServiceWarning)
@@ -661,7 +681,9 @@ class TestTemperature:
         """Raise ServiceUnavailable when specified device is not found."""
         temperatures = {"other_device": []}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="coretemp")
             result = await check.get_result()
             assert result.error is not None
@@ -673,6 +695,7 @@ class TestTemperature:
         """Raise ServiceUnavailable when temperature info is not available."""
         with mock.patch(
             "psutil.sensors_temperatures",
+            create=True,
             side_effect=AttributeError("Not supported"),
         ):
             check = Temperature()
@@ -687,7 +710,9 @@ class TestTemperature:
         sensor2 = shwtemp(label="Core 1", current=85.0, high=80.0, critical=90.0)
         temperatures = {"coretemp": [sensor1, sensor2]}
 
-        with mock.patch("psutil.sensors_temperatures", return_value=temperatures):
+        with mock.patch(
+            "psutil.sensors_temperatures", create=True, return_value=temperatures
+        ):
             check = Temperature(device="coretemp")
             result = await check.get_result()
             assert result.error is not None

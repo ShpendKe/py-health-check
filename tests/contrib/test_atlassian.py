@@ -4,7 +4,7 @@ from unittest import mock
 import httpx
 import pytest
 
-from health_check.contrib.atlassian import (
+from py_health_check.contrib.atlassian import (
     Cloudflare,
     DigitalOcean,
     FlyIo,
@@ -16,7 +16,7 @@ from health_check.contrib.atlassian import (
     Sentry,
     Vercel,
 )
-from health_check.exceptions import (
+from py_health_check.exceptions import (
     ServiceReturnedUnexpectedResult,
     ServiceUnavailable,
     ServiceWarning,
@@ -78,7 +78,7 @@ class TestFlyIo:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -114,7 +114,7 @@ class TestFlyIo:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -156,7 +156,7 @@ class TestFlyIo:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -198,7 +198,7 @@ class TestFlyIo:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -239,7 +239,7 @@ class TestFlyIo:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -261,7 +261,7 @@ class TestFlyIo:
     async def test_check_status__http_error(self):
         """Raise ServiceUnavailable on HTTP error."""
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.status_code = 404
@@ -285,7 +285,7 @@ class TestFlyIo:
     async def test_check_status__json_parse_error(self):
         """Raise ServiceUnavailable on JSON parse error."""
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.side_effect = ValueError("Invalid JSON")
@@ -312,7 +312,7 @@ class TestFlyIo:
     async def test_check_status__timeout(self):
         """Raise ServiceUnavailable on timeout."""
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_context = mock.AsyncMock()
             mock_context.__aenter__.return_value.get = mock.AsyncMock(
@@ -330,7 +330,7 @@ class TestFlyIo:
     async def test_check_status__request_error(self):
         """Raise ServiceUnavailable on request error."""
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_context = mock.AsyncMock()
             mock_context.__aenter__.return_value.get = mock.AsyncMock(
@@ -363,7 +363,7 @@ class TestGitHub:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -388,7 +388,7 @@ class TestGitHub:
         }
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -429,7 +429,7 @@ class TestGitHub:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -463,7 +463,7 @@ class TestGitHub:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -487,7 +487,7 @@ class TestGitHub:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -528,7 +528,7 @@ class TestGitHub:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -558,7 +558,7 @@ class TestNpm:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -596,7 +596,7 @@ class TestCloudflare:
         api_response = _make_response([_component("CDN")])
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -627,7 +627,7 @@ class TestPlatformSh:
         api_response = _make_response([_component("Hosting")])
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -663,7 +663,7 @@ class TestPyPI:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -697,7 +697,7 @@ class TestPyPI:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -734,7 +734,7 @@ class TestPyPI:
         )
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -765,7 +765,7 @@ class TestDigitalOcean:
         api_response = _make_response([_component("Droplets")])
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -796,7 +796,7 @@ class TestRender:
         api_response = _make_response([_component("Web Services")])
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -827,7 +827,7 @@ class TestSentry:
         api_response = _make_response([_component("Error Tracking")])
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response
@@ -858,7 +858,7 @@ class TestVercel:
         api_response = _make_response([_component("Deployments")])
 
         with mock.patch(
-            "health_check.contrib.atlassian.httpx.AsyncClient"
+            "py_health_check.contrib.atlassian.httpx.AsyncClient"
         ) as mock_client:
             mock_response = mock.MagicMock()
             mock_response.json.return_value = api_response

@@ -7,8 +7,8 @@ import logging
 from confluent_kafka.aio import AIOConsumer
 from confluent_kafka.error import KafkaException
 
-from health_check.base import HealthCheck
-from health_check.exceptions import ServiceUnavailable
+from py_health_check.base import HealthCheck
+from py_health_check.exceptions import ServiceUnavailable
 
 logger = logging.getLogger(__name__)
 

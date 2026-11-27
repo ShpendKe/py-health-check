@@ -7,8 +7,8 @@ import typing
 import celery
 from celery.app import app_or_default
 
-from health_check.base import HealthCheck
-from health_check.exceptions import ServiceUnavailable
+from py_health_check.base import HealthCheck
+from py_health_check.exceptions import ServiceUnavailable
 
 
 @dataclasses.dataclass

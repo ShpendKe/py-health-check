@@ -10,8 +10,8 @@ pytest.importorskip("redis")
 
 from redis.exceptions import TimeoutError as RedisTimeoutError
 
-from health_check.contrib.redis import Redis as RedisHealthCheck
-from health_check.exceptions import ServiceUnavailable
+from py_health_check.contrib.redis import Redis as RedisHealthCheck
+from py_health_check.exceptions import ServiceUnavailable
 
 
 class UnknownClient:

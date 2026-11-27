@@ -6,8 +6,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from health_check.base import HealthCheck, HealthCheckResult
-from health_check.exceptions import HealthCheckError, ServiceUnavailable
+from py_health_check.base import HealthCheck, HealthCheckResult
+from py_health_check.exceptions import HealthCheckError, ServiceUnavailable
 
 
 class TestHealthCheck:
@@ -80,11 +80,11 @@ class TestHealthCheck:
                 raise ServiceUnavailable(msg)
 
         check = FailingCheck()
-        with caplog.at_level(logging.WARNING, logger="health_check"):
+        with caplog.at_level(logging.WARNING, logger="py_health_check"):
             await check.get_result()
 
         [record] = caplog.records
-        assert record.name == "health_check"
+        assert record.name == "py_health_check"
         assert record.levelno == logging.WARNING
         assert record.getMessage() == f"Health check {check!r} failed"
         assert record.exc_info[0] is ServiceUnavailable
@@ -101,7 +101,7 @@ class TestHealthCheck:
             async def run(self):
                 await asyncio.sleep(5)
 
-        with caplog.at_level(logging.WARNING, logger="health_check"):
+        with caplog.at_level(logging.WARNING, logger="py_health_check"):
             result = await SlowCheck().get_result()
 
         [record] = caplog.records
@@ -117,7 +117,7 @@ class TestHealthCheck:
             async def run(self):
                 pass
 
-        with caplog.at_level(logging.WARNING, logger="health_check"):
+        with caplog.at_level(logging.WARNING, logger="py_health_check"):
             await SuccessCheck().get_result()
 
         assert caplog.records == []

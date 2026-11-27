@@ -7,9 +7,9 @@ import logging
 import timeit
 from concurrent.futures import Executor
 
-from health_check.exceptions import HealthCheckError, ServiceUnavailable
+from py_health_check.exceptions import HealthCheckError, ServiceUnavailable
 
-logger = logging.getLogger("health_check")
+logger = logging.getLogger("py_health_check")
 
 
 @dataclasses.dataclass
@@ -31,7 +31,7 @@ class HealthCheck(abc.ABC):
 
     Examples:
         >>> import dataclasses
-        >>> from health_check.base import HealthCheck
+        >>> from py_health_check.base import HealthCheck
         >>>
         >>> @dataclasses.dataclass
         >>> class MyHealthCheck(HealthCheck):

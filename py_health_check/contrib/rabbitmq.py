@@ -7,8 +7,8 @@ import urllib.parse
 
 import aio_pika
 
-from health_check.base import HealthCheck
-from health_check.exceptions import ServiceUnavailable
+from py_health_check.base import HealthCheck
+from py_health_check.exceptions import ServiceUnavailable
 
 logger = logging.getLogger(__name__)
 

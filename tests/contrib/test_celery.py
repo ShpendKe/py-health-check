@@ -10,9 +10,9 @@ pytest.importorskip("celery")
 
 from kombu import Queue
 
-from health_check.contrib.celery import Ping as CeleryPingHealthCheck
-from health_check.exceptions import ServiceUnavailable
-from tests.testapp.celery import app as celery_app
+from py_health_check.contrib.celery import Ping as CeleryPingHealthCheck
+from py_health_check.exceptions import ServiceUnavailable
+from tests.contrib.celery import app as celery_app
 
 logger = logging.getLogger(__name__)
 
